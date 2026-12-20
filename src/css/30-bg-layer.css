@@ -1,0 +1,52 @@
+/* ============================================================
+   30 배경 레이어
+   ------------------------------------------------------------
+   theme.js 가 만드는 구조
+     #blur-bg-layer          위치만 잡는 래퍼 (필터 없음)
+       .blur-bg-img          곡마다 하나씩 쌓이는 이미지 층. 새 층이 위에서 서서히 나타나고,
+                             다 나타나면 아래 층이 지워진다. (--blur-img 에 이미지 주소가 들어 있음)
+   블러/밝기 필터는 래퍼가 아니라 각 이미지 층에 건다. 전환 중에는 투명도만 움직이므로
+   블러를 프레임마다 다시 계산하지 않는다.
+   ============================================================ */
+html {
+  /* 전역 투명 규칙(!important)에 덮이지 않도록 !important 가 필요하다 */
+  background-color: var(--blur-bg-fallback-color) !important;
+}
+
+html body #blur-bg-layer {
+  position: fixed !important;
+  inset: calc(var(--blur-bg-blur) * -2) !important; /* 블러 가장자리가 비치지 않게 바깥으로 확장 */
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
+/* 투명도(opacity)에는 !important 를 쓰지 않는다. (애니메이션이 !important 선언을 이기지 못함) */
+html body #blur-bg-layer .blur-bg-img {
+  position: absolute !important;
+  inset: 0 !important;
+
+  background-color: transparent !important;
+  background-image: var(--blur-img, none) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+
+  filter: blur(var(--blur-bg-blur)) brightness(calc(1 - var(--blur-bg-darkness))) !important;
+}
+
+/* ------------------------------------------------------------
+   강조색 부드럽게 바꾸기
+   --text-bright-accent 를 색 타입으로 등록해야 값이 바뀔 때 중간색이 계산된다.
+   처음 한 번은 바로 적용하고, 그 뒤부터는 theme.js 가 data-accent-anim 속성을 켜서 전환한다.
+   (이 변수가 바뀌는 동안은 문서 전체가 색을 다시 계산하므로, 부담되면
+    20-variables.css 의 --accent-fade-duration 을 0ms 로 하세요.)
+   ------------------------------------------------------------ */
+@property --text-bright-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1ed760;
+}
+
+html[data-accent-anim] {
+  transition: --text-bright-accent var(--accent-fade-duration, 1000ms) ease;
+}

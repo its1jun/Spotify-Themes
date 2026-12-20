@@ -1,0 +1,36 @@
+/* ============================================================
+   90 가사 화면
+   ------------------------------------------------------------
+   현재 줄: 하얀색
+   이전/다음 줄: 스포티파이 기본 색 + 투명도
+   ============================================================ */
+:root {
+  --lyric-dim-opacity: 0.65;
+}
+
+/* 현재 줄: 하얀색 */
+[data-lyric-state="current"],
+[data-lyric-state="current"] * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* 이전/다음 줄: 투명도 */
+[data-lyric-state="past"],
+[data-lyric-state="upcoming"] {
+  opacity: var(--lyric-dim-opacity) !important;
+}
+
+/* 이전/다음 줄: 스포티파이 기본 색 */
+[data-lyric-state="past"],
+[data-lyric-state="past"] *,
+[data-lyric-state="upcoming"],
+[data-lyric-state="upcoming"] * {
+  color: var(--lyrics-color-inactive) !important;
+}
+
+/* 전환 효과: 전환은 '바뀐 뒤' 스타일의 transition 을 따르므로, 현재 줄로 들어올 때도 부드럽도록 모든 상태에 건다 */
+[data-lyric-state],
+[data-lyric-state] * {
+  transition: color 0.2s ease-out, opacity 0.2s ease-out, -webkit-text-fill-color 0.2s ease-out !important;
+}

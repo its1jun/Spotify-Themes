@@ -1,0 +1,43 @@
+/* ============================================================
+   10 전역 투명
+   ------------------------------------------------------------
+   배경색 / 그림자 / 테두리색은 모든 요소에서 지운다.
+   배경 이미지(와 그 밖의 배경 속성)는 "이미지가 필요한 요소"만 빼고 지운다.
+   - 인라인 style 에 url( 이 들어 있는 요소 (스포티파이가 이미지를 인라인으로 칠하는 경우)
+   - 아래 목록의 클래스 (아티스트 배너, 아바타, 커버 등 이미지를 CSS 배경으로 그리는 요소 추정)
+   :where() 로 감싸서 우선순위를 0 으로 유지하므로, 예외 규칙들이 평소처럼 덮어쓸 수 있다.
+   ============================================================ */
+*,
+*::before,
+*::after {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+/* 가상 요소(::before/::after)는 예외 없이 항상 배경 이미지를 지운다 (배경색은 위 규칙이 이미 지웠다) */
+*::before,
+*::after {
+  background-image: none !important;
+}
+
+/* 이미지가 필요한 요소를 뺀 나머지 */
+:where(
+  :not(
+    [style*="url("],
+    .main-entityHeader-clickableBackgroundImage,
+    .main-entityHeader-withBackgroundImage,
+    .artist-artistAbout-backgroundImage,
+    .artist-artistAbout-avatar,
+    .artist-artistOffers-pic,
+    .main-avatar-avatar,
+    .main-avatar-image,
+    .cover-art-image,
+    .main-cardImage-image,
+    .dj-button
+  )
+) {
+  /* 배경색은 위 규칙이 모든 요소에서 이미 지웠다. 이미지만 지우면 크기·위치·반복 같은
+     나머지 배경 속성은 그릴 것이 없으므로 따로 초기화하지 않는다. (축약형은 요소마다 8개 안팎의 선언으로 펼쳐진다) */
+  background-image: none !important;
+}

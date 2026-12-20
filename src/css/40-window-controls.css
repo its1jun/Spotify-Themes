@@ -1,0 +1,67 @@
+/* ============================================================
+   40 커스텀 창 컨트롤 (theme.js가 만드는 #custom-wc)
+   ============================================================ */
+html body #custom-wc {
+  display: none; /* html.custom-wc-active일 때만 표시 (아래 규칙) */
+  position: fixed !important;
+  top: var(--custom-wc-top) !important;
+  right: var(--custom-wc-right) !important;
+  z-index: 2147483647 !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  gap: var(--custom-wc-gap) !important;
+  height: var(--custom-wc-height) !important;
+  padding: 0 var(--custom-wc-padding-x) !important;
+  border-radius: 999px !important;
+
+  background: var(--custom-wc-pill-bg) !important;
+  -webkit-backdrop-filter: blur(var(--custom-wc-pill-blur)) !important;
+  backdrop-filter: blur(var(--custom-wc-pill-blur)) !important;
+
+  -webkit-app-region: no-drag !important;
+  app-region: no-drag !important;
+  opacity: 1 !important;
+}
+
+html.custom-wc-active #custom-wc {
+  display: flex !important;
+}
+
+html body #custom-wc button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: var(--custom-wc-button-size) !important;
+  height: var(--custom-wc-button-size) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: #fff !important;
+  cursor: default !important;
+  transition: background var(--custom-wc-transition) !important;
+  opacity: 1 !important;
+  -webkit-app-region: no-drag !important;
+  app-region: no-drag !important;
+}
+
+html body #custom-wc button:hover {
+  background: var(--custom-wc-button-bg-hover) !important;
+}
+
+html body #custom-wc button[data-wc="close"]:hover {
+  background: var(--custom-wc-close-bg-hover) !important;
+}
+
+html body #custom-wc button svg {
+  opacity: 1 !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  width: 10px !important;
+  height: 10px !important;
+}
+
+/* 전체화면에서는 숨김 */
+.spotify__container--is-desktop.fullscreen #custom-wc {
+  display: none !important;
+}

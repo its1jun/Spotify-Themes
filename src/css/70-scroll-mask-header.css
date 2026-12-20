@@ -1,0 +1,36 @@
+/* ============================================================
+   70 스크롤 마스크 / 고정 헤더
+   ------------------------------------------------------------
+   탑바 / 트랙리스트 헤더 밑으로 지나가는 내용을 마스크로 가린다.
+   --custom-mask-cut      가릴 구간의 높이 (theme.js가 헤더 위치에 맞춰 갱신, 없으면 --custom-top-cut)
+   --custom-mask-strength 마스크 세기 0~1 (theme.js가 탑바 제목 투명도에 맞춰 스크롤할 때 갱신)
+   두 값 모두 theme.js 가 .Root__main-view 요소에 쓴다. (루트에 쓰면 문서 전체가 재계산 대상이 됨)
+   ============================================================ */
+html body .main-view-container__scroll-node {
+  --custom-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, calc(1 - var(--custom-mask-strength, 0))) var(--custom-mask-cut, var(--custom-top-cut)),
+    #000 var(--custom-mask-cut, var(--custom-top-cut))
+  );
+  -webkit-mask-image: var(--custom-mask-image) !important;
+  mask-image: var(--custom-mask-image) !important;
+}
+
+/* 제목이 나타나는 만큼 액션 바는 사라진다 (마스크 세기 = 제목 투명도) */
+html body .main-actionBar-ActionBar {
+  opacity: calc(1 - var(--custom-mask-strength, 0)) !important;
+}
+
+/* 고정 헤더 복사본 (theme.js가 만든다) */
+html body #custom-header-clone {
+  position: absolute !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  display: none;
+}
+
+html body #custom-header-clone.is-on {
+  display: block !important;
+}

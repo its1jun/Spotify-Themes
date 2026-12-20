@@ -1,0 +1,59 @@
+/* ============================================================
+   54 팝오버 / 입력창 / 테두리
+   ============================================================ */
+
+/* 기기 선택 팝업, 우클릭 메뉴 본체 (모서리는 50번 파일에서 처리) */
+html body .main-devicePicker-tooltip[class],
+html body .main-devicePicker-tooltipContent[class],
+html body .main-contextMenu-menu[class] {
+  background-color: var(--custom-panel-bg) !important;
+  -webkit-backdrop-filter: blur(var(--custom-panel-blur)) !important;
+  backdrop-filter: blur(var(--custom-panel-blur)) !important;
+}
+
+/* 말풍선 화살표는 테두리로 그려진 경우 투명 리셋 때문에 이미 안 보이므로, 자리만 남기고 숨긴다 */
+html body .main-devicePicker-tooltipArrow {
+  visibility: hidden !important;
+}
+
+/* 입력창 / 검색창 / 드롭다운 / 코드 상자: 옅은 흰색 바탕 + 테두리 */
+html body .collection-searchBar-searchBar[class],
+html body .main-contextMenu-filterInput[class],
+html body .main-contextMenu-filterInputContainer[class],
+html body .main-contextMenu-filterPlaylistSearch[class],
+html body .main-contextMenu-filterPlaylistSearchContainer[class],
+html body .main-contextMenu-findContainer[class],
+html body .main-dropDown-dropDown[class],
+html body .main-embedWidgetGenerator-timestampInput[class],
+html body .main-embedWidgetGenerator-dimensionField[class],
+html body .main-embedWidgetGenerator-widthField[class],
+html body .main-embedWidgetGenerator-code[class],
+html body .main-embedWidgetGenerator-contentCode[class] {
+  background-color: var(--custom-input-bg) !important;
+  border-color: var(--custom-border-color) !important;
+}
+
+/* 테두리로 구분되던 버튼: 팔로우, 친구 추가, 확인창 버튼 */
+html body .artist-followButton-button[class],
+html body .main-buddyFeed-addFriendPlaceholderBtn[class],
+html body .main-confirmDialog-button[class] {
+  border-color: var(--custom-border-color) !important;
+}
+
+/* 구분선 */
+html body .main-entityHeader-divider[class],
+html body .main-contextMenu-dividerBefore[class],
+html body .main-contextMenu-dividerAfter[class] {
+  border-color: var(--custom-divider-color) !important;
+}
+
+/* 채워진 버튼(Primary)은 강조색으로 되살리고, 외곽선 버튼(Secondary)은 테두리만 되살린다.
+   확인창의 주 버튼, 팔로우 등이 해당 (Encore 버튼 컴포넌트 기준 추정) */
+button[data-encore-id="buttonPrimary"] {
+  background-color: var(--text-bright-accent, #1ed760) !important;
+  color: #000 !important;
+}
+
+button[data-encore-id="buttonSecondary"] {
+  border-color: var(--custom-border-color) !important;
+}

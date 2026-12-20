@@ -1,0 +1,64 @@
+/* ============================================================
+   60 재생 컨트롤
+   ============================================================ */
+
+/* [순서 중요] 아래 세 규칙은 우선순위가 같아서, 뒤에 오는 규칙이 앞 규칙을 덮어쓴다.
+   재생 버튼 복구 → 보조(Tertiary) 버튼 투명 → 사이드바 아이콘 흰색 순서를 유지할 것. */
+
+/* 재생/일시정지 버튼의 원 복구 */
+button[data-testid="control-button-playpause"],
+button[aria-label^="Play "]:not(.main-trackList-rowImagePlayButton),
+button[aria-label^="Pause "]:not(.main-trackList-rowImagePlayButton) {
+  background-color: var(--text-bright-accent, #1ed760) !important;
+  border-radius: var(--custom-play-button-radius) !important;
+  color: #000 !important;
+}
+
+/* 보조(Tertiary) 버튼은 다시 투명 (재생/일시정지 버튼 제외) */
+button[data-encore-id="buttonTertiary"]:not([data-testid="control-button-playpause"]) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 내 라이브러리 & Queue (사이드바)의 재생 아이콘은 흰색 */
+:is(.Root__nav-bar, .Root__right-sidebar) button[aria-label^="Play "],
+:is(.Root__nav-bar, .Root__right-sidebar) button[aria-label^="Pause "] {
+  color: #fff !important;
+}
+
+:is(.Root__nav-bar, .Root__right-sidebar) button[aria-label^="Play "] :is(svg, path),
+:is(.Root__nav-bar, .Root__right-sidebar) button[aria-label^="Pause "] :is(svg, path) {
+  fill: #fff !important;
+}
+
+/* 재생바 / 볼륨바: 트랙 (바 전체 배경) */
+.playback-progressbar .x-progressBar-progressBarBg,
+[data-testid="playback-progressbar"] .x-progressBar-progressBarBg,
+.volume-bar .x-progressBar-progressBarBg,
+[data-testid="volume-bar"] .x-progressBar-progressBarBg {
+  background-color: var(--custom-progress-track-bg, rgba(255, 255, 255, 0.3)) !important;
+  border-radius: 999px !important;
+}
+
+/* 재생바 / 볼륨바: 채워진 부분 */
+.playback-progressbar .x-progressBar-fillColor,
+[data-testid="playback-progressbar"] .x-progressBar-fillColor,
+.volume-bar .x-progressBar-fillColor,
+[data-testid="volume-bar"] .x-progressBar-fillColor {
+  background-color: var(--custom-progress-fill-bg, #ffffff) !important;
+  border-radius: 999px !important;
+}
+
+/* 재생바 / 볼륨바: 노브 (hover·드래그 시 나타나는 동그라미) */
+.playback-progressbar .progress-bar__slider,
+[data-testid="playback-progressbar"] .progress-bar__slider,
+.volume-bar .progress-bar__slider,
+[data-testid="volume-bar"] .progress-bar__slider {
+  background-color: var(--text-bright-accent, #ffffff) !important;
+  border-radius: 50% !important;
+}
+
+/* 홈 바로가기 카드의 재생 버튼(원 + 호버 아이콘) 숨기기 */
+html body .view-homeShortcutsGrid-shortcut button {
+  display: none !important;
+}

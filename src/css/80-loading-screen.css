@@ -1,0 +1,32 @@
+/* ============================================================
+   80 로딩 화면 (theme.js가 만드는 #custom-loading-screen)
+   ============================================================ */
+html body #custom-loading-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  background-color: #000000 !important;
+
+  /* 로고를 정중앙에 배치 */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  opacity: 1 !important;
+  transition: opacity 0.5s ease !important;
+  will-change: opacity !important; /* 별도 레이어로 올려, 메인 스레드가 바빠도 페이드가 끊기지 않게 */
+  pointer-events: all !important; /* 로딩 중 클릭 방지 */
+}
+
+html body #custom-loading-screen.fade-out {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html body #custom-loading-screen .custom-loading-logo {
+  width: 200px !important;     /* 가로 크기 */
+  height: auto !important;     /* 세로는 비율에 맞춰 자동 */
+  max-width: 80vw !important;  /* 작은 화면에서 넘치지 않게 */
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+}

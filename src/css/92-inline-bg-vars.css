@@ -1,0 +1,30 @@
+/* ============================================================
+   92 인라인 배경 변수 무력화
+   ------------------------------------------------------------
+   전역 투명(*)으로 안 지워지는 인라인 배경(style="...")을 지울 때 사용.
+   ============================================================ */
+[data-encore-id="listRow"],
+[data-encore-id="listRow"]:hover,
+[data-encore-id="listRow"] *,
+[data-encore-id="listRow"]:hover *,
+[data-encore-id="listRow"]::before,
+[data-encore-id="listRow"]::after,
+.main-trackList-trackListRow,
+.main-trackList-trackListRow:hover,
+.main-trackList-trackListRow *,
+.main-trackList-trackListRow:hover *,
+.e-10860-legacy-listRow,
+.e-10860-legacy-listRow__on_click,
+.e-10860-legacy-listRow__row_bottom {
+  /* 스포티파이 내부 변수 무력화 */
+  --box-hover-background-color: transparent !important;
+  --background-highlight: transparent !important;
+  --background-elevated-base: transparent !important;
+  --background-tinted-base: transparent !important;
+  --background-tinted-highlight: transparent !important;
+
+  /* 직접적인 배경 속성 강제 투명화 */
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}

@@ -1,0 +1,31 @@
+/* ============================================================
+   94 우측 '지금 재생 중' 패널 사진 비율 및 좌우 맞춤
+   ============================================================ */
+
+/* 1. 부모의 16px 패딩을 제거하여 영상과 섹션의 시작점을 일치시킴 */
+.main-nowPlayingView-mainWrapper {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 2. 아티스트 섹션 너비를 100%로 맞춤 */
+.main-nowPlayingView-section.main-nowPlayingView-aboutArtist {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+/* 3. 아티스트 사진 요소 너비를 100%로 맞추고, 패딩 영역까지 배경 이미지가 칠해지도록 설정 */
+.main-nowPlayingView-aboutArtist [style*="url("] {
+  width: 100% !important;
+  max-width: 100% !important;
+  background-origin: border-box !important;
+  background-clip: border-box !important;
+  background-size: cover !important;
+  background-position: center !important;
+
+  /* Fade Out */
+  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%) !important;
+
+}

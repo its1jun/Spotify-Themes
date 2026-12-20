@@ -1,0 +1,35 @@
+/* ============================================================
+   52 모달 / 대화상자
+   ------------------------------------------------------------
+   전역 투명 때문에 뒤 내용이 비쳐 보이던 모달을 반투명 + 블러로 되살린다.
+   (클래스는 이름에서 추정한 것. 적용이 안 되면 개발자 도구로 실제 클래스를 확인)
+   [class] 는 우선순위를 올리기 위한 장치다. (보조 버튼 투명 규칙 등에 지지 않도록)
+   ============================================================ */
+
+/* 모달 본체 */
+html body .GenericModal[class],
+html body .main-confirmDialog-container[class],
+html body .main-duplicateTrackModal-container[class],
+html body .desktopmodals-aboutSpotifyModal-container[class],
+html body .desktopmodals-licensesModal-container[class],
+html body .desktopmodals-versionStatus-container[class],
+html body .artist-artistAbout-modal[class],
+html body .main-embedWidgetGenerator-container[class] {
+  background-color: var(--custom-modal-bg) !important;
+  -webkit-backdrop-filter: blur(var(--custom-modal-blur)) !important;
+  backdrop-filter: blur(var(--custom-modal-blur)) !important;
+  border-radius: var(--custom-panel-radius) !important;
+}
+
+/* 모달 뒤 어두운 막 */
+html body .GenericModal__overlay[class],
+html body .main-confirmDialog-overlay[class] {
+  background-color: var(--custom-overlay-bg) !important;
+}
+
+/* 드래그할 때 따라다니는 미리보기 (투명하면 글자가 배경에 묻힘) */
+html body .main-dragAndDrop-dndImage[class],
+html body .main-dragAndDrop-dndImageShelter[class] {
+  background-color: var(--custom-modal-bg) !important;
+  border-radius: 8px !important;
+}

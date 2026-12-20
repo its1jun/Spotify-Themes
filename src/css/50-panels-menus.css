@@ -1,0 +1,32 @@
+/* ============================================================
+   50 패널 / 툴팁 / 메뉴
+   ============================================================ */
+
+/* 각진 모서리를 둥글게 */
+[data-tippy-root] .tippy-box,
+#context-menu ul[role="menu"],
+.main-contextMenu-menu,
+.main-dropDown-dropDown {
+  border-radius: var(--custom-panel-radius) !important;
+  overflow: hidden !important;
+}
+
+[data-tippy-root] {
+  border-radius: var(--custom-panel-radius) !important;
+}
+
+/* 반투명 배경 + 블러 */
+#context-menu ul[role="menu"],
+#search-dropdown [data-overlayscrollbars-viewport],
+[data-tippy-root],
+dialog::backdrop {
+  background-color: var(--custom-panel-bg) !important;
+  -webkit-backdrop-filter: blur(var(--custom-panel-blur)) !important;
+  backdrop-filter: blur(var(--custom-panel-blur)) !important;
+}
+
+/* 라이브러리 버튼 hover 시 첫 번째 span의 아이콘만 투명하게 */
+html body button[aria-label="Open Your Library"]:hover > span:nth-of-type(1) svg {
+  opacity: 0 !important;
+  transition: opacity 0.2s ease-out !important;
+}

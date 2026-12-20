@@ -1,0 +1,40 @@
+/* ============================================================
+   user.css — Spotify(Spicetify) 투명 테마
+
+   ※ 자동 생성 파일입니다. 직접 고치지 말고 src/css/*.css 를 수정한 뒤
+     build.bat 으로 다시 만드세요.
+     build.bat 은 src/css/*.css 를 "파일 이름순"으로 이어 붙입니다.
+     그래서 파일 번호는 반드시 두 자리(10, 52, 99)로 쓰세요. (100 은 20 보다 앞에 정렬됨)
+
+   방침: 전역 투명으로 모든 배경을 지운 뒤, 필요한 요소만 예외로 되살린다.
+
+   theme.js와 이름으로 연결되는 항목 (한쪽만 바꾸면 깨짐)
+     #blur-bg-layer, .blur-bg-img, --blur-img 배경 래퍼 / 곡마다 쌓이는 이미지 층 / 층의 이미지 주소
+     --text-bright-accent, data-accent-anim   배경에서 추출한 강조색 / 강조색 전환 허용 속성
+     #custom-wc, html.custom-wc-active        커스텀 창 컨트롤
+     #custom-header-clone, .is-on             고정 헤더 복사본
+     --custom-mask-cut, --custom-mask-strength  스크롤 마스크 (JS가 갱신)
+     #custom-loading-screen, .custom-loading-logo, .fade-out,
+     --custom-loading-image                   로딩 화면 (#custom-loading-screen 에만 정의)
+     [data-lyric-state]                       가사 줄 상태 (JS가 속성을 붙임)
+     .custom-pip-*, .pip-btn*                 PiP 창 스타일은 src/js/85-pip-css.js 안에 있음
+                                              (PiP 는 별도 창이라 이 파일에는 없음)
+
+   목차 (src/css 파일 이름과 같은 순서)
+     00  이 설명
+     10  전역 투명 (배경 이미지가 필요한 요소는 예외)
+     20  변수
+     30  배경 레이어
+     40  커스텀 창 컨트롤
+     50  패널 / 툴팁 / 메뉴
+     52  모달 / 대화상자 (반투명 + 블러)
+     54  팝오버 / 입력창 / 테두리 / Primary·Secondary 버튼
+     56  hover·선택 상태 / 배지 / 이미지 위 버튼 / 카드
+     60  재생 컨트롤
+     70  스크롤 마스크 / 고정 헤더
+     80  로딩 화면
+     90  가사 화면
+     92  인라인 배경 변수 무력화
+     94  우측 '지금 재생 중' 패널 사진
+     99  로딩 화면 이미지 (base64, 한 줄이 매우 길어서 맨 아래)
+   ============================================================ */
